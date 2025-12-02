@@ -18,19 +18,21 @@ target_include_directories(soes PUBLIC ${CMAKE_CURRENT_LIST_DIR})
 
 
 # Link the libraries
-target_link_libraries (${CMAKE_PROJECT_NAME} 
-                        PUBLIC 
+target_link_libraries (${CMAKE_PROJECT_NAME}
+                        PUBLIC
                             gcc
-                            c 
+                            c
                             soes
                             xmc4800_lib
+                            segger_rtt
 )
 
 
 # Add some more project specific compile commands if neccessary
 # Can be also added through cmake
-target_compile_options(${CMAKE_PROJECT_NAME} 
+target_compile_options(${CMAKE_PROJECT_NAME}
                         PUBLIC
+                            -DESC_DEBUG  # Enable SOES debug output via RTT
 )
 
 # Link with the nano C std library

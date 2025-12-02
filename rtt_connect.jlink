@@ -1,0 +1,18 @@
+// JLink script for RTT connection on XMC4800
+// This sets up the connection and RTT search range
+
+// Connect to device
+Device XMC4800-2048
+Si SWD
+Speed 4000
+Connect
+
+// Set RTT search range to cover XMC4800 RAM (0x1FFE0000 - 0x20030000)
+exec SetRTTSearchRanges 0x1FFE0000 0x50000
+
+// Reset and run
+r
+go
+
+// Keep connection alive - sleep for a long time
+sleep 100000
